@@ -1,0 +1,70 @@
+% !TeX program = xelatex
+% ==============================================================================
+% MAIN.TEX - GNDU PhD Thesis Template (v1.0)
+% Department of Computer Science, Guru Nanak Dev University, Amritsar
+%
+% Overleaf: Menu -> Compiler -> XeLaTeX (pdfLaTeX fallback is also supported)
+% Numeric citations option: \documentclass[numeric]{gnduthesis}
+% ==============================================================================
+\documentclass{gnduthesis}
+
+% --- 1. Thesis Metadata Tags (Edit only these details) ---
+\title{[TITLE OF THE THESIS HERE: SUBTITLE OF THESIS HERE]}
+\author{[Candidate Name]}
+\supervisor{[Supervisor Name]}
+\supervisordesignation{[Professor / Designation]}
+% \cosupervisor{[Co-Supervisor Name]}            % Optional: uncomment if applicable
+% \cosupervisordesignation{[Associate Professor]}
+\date{[YEAR]}
+
+% Pre-configured for Department of Computer Science, GNDU (uncomment to override):
+% \department{Department of Computer Science}
+% \faculty{Faculty of Engineering and Technology}
+% \degree{Doctor of Philosophy}
+% \shortdegree{Ph.D.}
+% \subject{Computer Science}
+% \university{Guru Nanak Dev University}
+% \universitycity{Amritsar}
+% \city{Amritsar - 143005 (Punjab)}
+% \country{India}
+
+\begin{document}
+
+% ==============================================================================
+% FRONT MATTER (Unnumbered Preliminaries)
+% ==============================================================================
+\frontmatter
+\input{frontmatter/title.tex}
+\input{frontmatter/certificate.tex}
+\input{frontmatter/declaration.tex}
+\input{frontmatter/acknowledgements.tex}
+\input{frontmatter/abstract.tex}
+
+% ==============================================================================
+% ROMAN-NUMBERED PRELIMINARY LISTS (i, ii, iii, ...)
+% ==============================================================================
+\tableofcontents
+\input{frontmatter/list_of_tables.tex}
+\input{frontmatter/list_of_figures.tex}
+\input{frontmatter/algorithms.tex}
+\input{frontmatter/abbreviations.tex}
+
+% ==============================================================================
+% MAIN MATTER (Chapters - Arabic numbering & calligraphic running headers)
+% ==============================================================================
+\mainmatter
+\input{chapters/chapter1.tex}
+\input{chapters/chapter2.tex}
+\input{chapters/chapter3.tex}
+\input{chapters/chapter4.tex}
+\input{chapters/chapter5.tex}
+
+% ==============================================================================
+% BACK MATTER (Bibliography, Appendix, Publications)
+% ==============================================================================
+\backmatter
+\bibliography{references}
+\input{backmatter/appendix.tex}
+\input{backmatter/publications.tex}
+
+\end{document}

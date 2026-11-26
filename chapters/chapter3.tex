@@ -1,0 +1,61 @@
+% ==============================================================================
+% CHAPTER 3: PROPOSED METHODOLOGY
+% ==============================================================================
+\chapter{Proposed Methodology}
+\label{chap:methodology}
+
+\section{System Architecture}
+\label{sec:architecture}
+Describe the overall architecture of your proposed model or system. Figure~\ref{fig:workflow} depicts the end-to-end processing pipeline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\linewidth]{figures/sample_figure.pdf}
+    \caption{System Workflow Diagram}
+    \label{fig:workflow}
+\end{figure}
+
+\section{Mathematical Formulation}
+\label{sec:formulation}
+Define the objective function and key mathematical notations clearly:
+\begin{equation}
+    J(\theta) = \frac{1}{N} \sum_{i=1}^{N} \mathcal{L}\big(f(x_i; \theta), y_i\big) + \lambda \, \Omega(\theta)
+    \label{eq:objective}
+\end{equation}
+where $f(x_i; \theta)$ denotes the model prediction, $\mathcal{L}$ is the loss function, and $\lambda \, \Omega(\theta)$ represents regularization.
+
+\section{Algorithmic Procedure}
+\label{sec:algorithm}
+Algorithm~\ref{alg:sample_algo} summarizes the iterative optimization steps used in the proposed approach.
+
+\begin{algorithm}[htbp]
+\KwIn{Dataset $D$, Maximum Iterations $T$, Learning Rate $\eta$}
+\KwOut{Optimized Parameters $\theta^*$}
+Initialize parameters $\theta^{(0)}$\;
+\For{$t = 1$ \KwTo $T$}{
+    Compute objective $J(\theta^{(t-1)})$ using Equation~\eqref{eq:objective}\;
+    Update parameters $\theta^{(t)} \leftarrow \theta^{(t-1)} - \eta \nabla_{\theta} J(\theta^{(t-1)})$\;
+}
+\Return{$\theta^* \leftarrow \theta^{(T)}$}\;
+\caption{Sample Iterative Optimization Procedure}
+\label{alg:sample_algo}
+\end{algorithm}
+
+\section{Experimental Setup}
+\label{sec:setup}
+Summarize the hardware, software environment, datasets, and parameter ranges in Table~\ref{tab:exp_config}.
+
+\begin{table}[htbp]
+\centering
+\caption{Experimental Configuration and Parameters}
+\label{tab:exp_config}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Parameter} & \textbf{Configured Value / Range} \\
+\midrule
+Cross-Validation & 10-fold stratified cross-validation \\
+Number of Runs & 30 independent trials \\
+Evaluation Metrics & Accuracy, Precision, Recall, F1-Score \\
+\bottomrule
+\end{tabularx}
+\end{table}
