@@ -6,6 +6,7 @@
 #include:class-report
 #include:iftex
 #include:etoolbox
+#include:expl3
 #include:geometry
 #include:setspace
 #include:enumitem
@@ -63,6 +64,12 @@
 \figureentry{number}{caption}{page}
 \algorithmentry{algorithm}{description}{page}
 \abbrev{abbreviation}{full form}
+\abbr{full form}{abbreviation}
+\abbr[list full form]{full form}{abbreviation}
+\abbr*{abbreviation}{full form}
+\abbr*[list full form]{abbreviation}{full form}
+\addabbrev{abbreviation}{full form}
+\listofabbreviations
 
 # Environments
 \begin{acknowledgements}

@@ -40,6 +40,7 @@
 % ==============================================================================
 \RequirePackage{iftex}
 \RequirePackage{etoolbox}
+\RequirePackage{expl3}
 
 % Page geometry: 1.35 in left margin for binding clearance; 1.0 in top/right/bottom
 \RequirePackage[
@@ -375,6 +376,13 @@
             \@gndu@body
         \end{thesislistofalgorithms}%
     }%
+    \providecommand{\listofabbreviations}{}%
+    \renewcommand{\listofabbreviations}{%
+        \@gndu@buildabbrevrows
+        \begin{abbreviations}%
+            \@gndu@abbrevbody
+        \end{abbreviations}%
+    }%
     \let\@gndu@orig@bibliography\bibliography
     \renewcommand{\bibliography}[1]{%
         \cleardoublepage
@@ -651,7 +659,103 @@
     \newpage
 }
 
-% List of Abbreviations and Acronyms (use \abbrev{abbr}{full form} inside)
+% List of Abbreviations and Acronyms (use \abbr{full form}{abbr} in chapters,
+% or manual \abbrev{abbr}{full form} inside the abbreviations environment)
+\ExplSyntaxOn
+\prop_new:N \g_gndu_abbrev_prop
+\seq_new:N \g_gndu_abbrev_keys_seq
+\tl_new:N \g_gndu_abbrev_rows_tl
+
+\cs_generate_variant:Nn \str_compare:nNnTF { eNe }
+
+\cs_new_protected:Npn \gndu_abbrev_record:nn #1 #2
+  {
+    \prop_if_in:NnF \g_gndu_abbrev_prop {#1}
+      {
+        \prop_gput:Nnn \g_gndu_abbrev_prop {#1} {#2}
+        \seq_gput_right:Nn \g_gndu_abbrev_keys_seq {#1}
+      }
+  }
+
+\cs_new_protected:Npn \gndu_abbrev_write:nn #1 #2
+  {
+    \if@filesw
+      \protected@write\@auxout{}{\string\gndu@recordabbrev{\unexpanded{#1}}{\unexpanded{#2}}}%
+    \fi
+  }
+
+\cs_new_protected:Npn \gndu_abbrev_build_rows:
+  {
+    \tl_gclear:N \g_gndu_abbrev_rows_tl
+    \seq_if_empty:NTF \g_gndu_abbrev_keys_seq
+      {
+        \tl_gset:Nn \g_gndu_abbrev_rows_tl
+          { \multicolumn{2}{@{}l@{}}{\textit{No~abbreviations~recorded~yet~(recompile~to~populate).}} \\ }
+      }
+      {
+        \seq_gsort:Nn \g_gndu_abbrev_keys_seq
+          {
+            \str_compare:eNeTF
+              { \str_lowercase:n {##1} } > { \str_lowercase:n {##2} }
+              { \sort_return_swapped: }
+              { \sort_return_same: }
+          }
+        \seq_map_inline:Nn \g_gndu_abbrev_keys_seq
+          {
+            \prop_get:NnN \g_gndu_abbrev_prop {##1} \l_tmpa_tl
+            \tl_gput_right:Nx \g_gndu_abbrev_rows_tl
+              {
+                \exp_not:N \abbrev
+                  { \exp_not:n {##1} }
+                  { \exp_not:V \l_tmpa_tl }
+              }
+          }
+      }
+  }
+
+\cs_new_eq:NN \gndu@recordabbrev \gndu_abbrev_record:nn
+\cs_new_eq:NN \@gndu@writeabbrev \gndu_abbrev_write:nn
+\cs_new_eq:NN \@gndu@buildabbrevrows \gndu_abbrev_build_rows:
+\cs_new:Npn \@gndu@abbrevbody { \tl_use:N \g_gndu_abbrev_rows_tl }
+\ExplSyntaxOff
+
+% \abbr[list full form]{full form}{ABBR}  -> prints "full form (ABBR)" and records ABBR
+% \abbr*[list full form]{ABBR}{full form} -> prints "ABBR (full form)" and records ABBR
+\NewDocumentCommand{\abbr}{ s o m m }{%
+    \IfBooleanTF{#1}{%
+        #3~(#4)%
+        \IfNoValueTF{#2}{%
+            \gndu@recordabbrev{#3}{#4}%
+            \@gndu@writeabbrev{#3}{#4}%
+        }{%
+            \gndu@recordabbrev{#3}{#2}%
+            \@gndu@writeabbrev{#3}{#2}%
+        }%
+    }{%
+        #3~(#4)%
+        \IfNoValueTF{#2}{%
+            \gndu@recordabbrev{#4}{#3}%
+            \@gndu@writeabbrev{#4}{#3}%
+        }{%
+            \gndu@recordabbrev{#4}{#2}%
+            \@gndu@writeabbrev{#4}{#2}%
+        }%
+    }%
+}
+
+% Silent registration (useful for unexpanded acronyms in prose or extra frontmatter entries)
+\NewDocumentCommand{\addabbrev}{ m m }{%
+    \gndu@recordabbrev{#1}{#2}%
+    \@gndu@writeabbrev{#1}{#2}%
+}
+
+\def\@gndu@pdfabbr@opt[#1]#2#3{#2 (#3)}
+\def\@gndu@pdfabbr@noopt#1#2{#1 (#2)}
+\pdfstringdefDisableCommands{%
+    \def\abbr{\@ifstar{\@ifnextchar[{\@gndu@pdfabbr@opt}{\@gndu@pdfabbr@noopt}}{\@ifnextchar[{\@gndu@pdfabbr@opt}{\@gndu@pdfabbr@noopt}}}%
+    \def\addabbrev#1#2{}%
+}
+
 \newenvironment{abbreviations}{%
     \clearpage
     \thispagestyle{plain}

@@ -45,7 +45,7 @@ GNDU_Thesis_Template 1.0/
 │   ├── list_of_tables.tex      # Auto-generated boxed List of Tables (\listoftables)
 │   ├── list_of_figures.tex     # Auto-generated boxed List of Figures (\listoffigures)
 │   ├── algorithms.tex          # Auto-generated boxed List of Algorithms (\listofalgorithms)
-│   └── abbreviations.tex       # List of Abbreviations (\abbrev)
+│   └── abbreviations.tex       # Auto-generated List of Abbreviations (\listofabbreviations)
 │
 ├── chapters/                   # Thesis Chapters
 │   ├── chapter1.tex            # Chapter 1: Introduction
@@ -68,3 +68,14 @@ GNDU_Thesis_Template 1.0/
 
 - **Author-Year (`apalike`, default):** `\documentclass{gnduthesis}` — use `\citep{key}` or `\citet{key}`.
 - **Numeric (`[1]`, `plain`):** `\documentclass[numeric]{gnduthesis}` — use `\cite{key}`.
+
+---
+
+## Automatic Abbreviations from Chapters
+
+Tag abbreviations directly where you introduce them in any chapter, and `frontmatter/abbreviations.tex` (`\listofabbreviations`) will collect, deduplicate, and alphabetically sort them automatically across compilations:
+
+- `\abbr{Pull Request}{PR}` → prints `Pull Request (PR)` and adds `PR` → `Pull Request`.
+- `\abbr[Socio-Technical Systems]{Socio-technical systems}{STS}` → prints `Socio-technical systems (STS)` and uses the capitalized form in the list.
+- `\abbr*{CHAOSS}{Community Health Analytics in Open Source Software}` → prints `CHAOSS (Community Health Analytics in Open Source Software)` and adds `CHAOSS`.
+- `OSS\addabbrev{OSS}{Open Source Software}` → registers an acronym silently without changing surrounding text.
