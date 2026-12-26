@@ -782,15 +782,40 @@
 % ==============================================================================
 \newcommand{\makebibliography}[1]{\bibliography{#1}}
 
+\newif\if@gndu@inappendix
+\@gndu@inappendixfalse
+
 \newcommand{\appendixchapter}[1][Appendix]{%
     \cleardoublepage
+    \if@gndu@inappendix
+        \stepcounter{chapter}%
+    \else
+        \appendix
+        \setcounter{chapter}{1}%
+        \@gndu@inappendixtrue
+        \renewcommand{\thechapter}{\Alph{chapter}}%
+        \renewcommand{\thesection}{\thechapter.\arabic{section}}%
+        \renewcommand{\thetable}{\thechapter.\arabic{table}}%
+        \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
+        \renewcommand{\thealgocf}{\thechapter.\arabic{algocf}}%
+        \renewcommand{\theHchapter}{\Alph{chapter}}%
+        \renewcommand{\theHsection}{\theHchapter.\arabic{section}}%
+        \renewcommand{\theHtable}{\theHchapter.\arabic{table}}%
+        \renewcommand{\theHfigure}{\theHchapter.\arabic{figure}}%
+        \renewcommand{\theHalgocf}{\theHchapter.\arabic{algocf}}%
+    \fi
+    \setcounter{section}{0}%
+    \setcounter{subsection}{0}%
+    \setcounter{table}{0}%
+    \setcounter{figure}{0}%
+    \setcounter{algocf}{0}%
     \setlength{\leftskip}{0pt}%
     \setlength{\rightskip}{0pt}%
     \setlength{\parfillskip}{0pt plus 1fil}%
-    \chapter*{#1}
+    \chapter*{#1}%
     \phantomsection
-    \addcontentsline{toc}{chapter}{#1}
-    \markboth{#1}{}
+    \addcontentsline{toc}{chapter}{#1}%
+    \markboth{#1}{}%
 }
 
 \newenvironment{publications}[1][List of Publications]{%
