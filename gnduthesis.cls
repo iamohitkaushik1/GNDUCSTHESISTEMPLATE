@@ -109,8 +109,8 @@
 \RequirePackage{titlesec}
 
 % Chapter title format: "Chapter X: Title" in Large Bold
-\titleformat{\chapter}[hang]
-    {\normalfont\Large\bfseries}
+\titleformat{\chapter}[block]
+    {\normalfont\Large\bfseries\raggedright}
     {\chaptertitlename\ \thechapter:}
     {0.5em}
     {\Large\bfseries}
@@ -118,14 +118,14 @@
 
 % Section format
 \titleformat{\section}
-    {\normalfont\large\bfseries}
+    {\normalfont\large\bfseries\raggedright}
     {\thesection}
     {0.7em}
     {}
 
 % Subsection format
 \titleformat{\subsection}
-    {\normalfont\bfseries}
+    {\normalfont\bfseries\raggedright}
     {\thesubsection}
     {0.7em}
     {}
@@ -784,6 +784,9 @@
 
 \newcommand{\appendixchapter}[1][Appendix]{%
     \cleardoublepage
+    \setlength{\leftskip}{0pt}%
+    \setlength{\rightskip}{0pt}%
+    \setlength{\parfillskip}{0pt plus 1fil}%
     \chapter*{#1}
     \phantomsection
     \addcontentsline{toc}{chapter}{#1}
@@ -792,6 +795,9 @@
 
 \newenvironment{publications}[1][List of Publications]{%
     \cleardoublepage
+    \setlength{\leftskip}{0pt}%
+    \setlength{\rightskip}{0pt}%
+    \setlength{\parfillskip}{0pt plus 1fil}%
     \chapter*{#1}
     \phantomsection
     \addcontentsline{toc}{chapter}{#1}
