@@ -71,6 +71,9 @@
 \abbr*[list full form]{abbreviation}{full form}
 \addabbrev{abbreviation}{full form}
 \listofabbreviations
+\subfigure{content}
+\subfigure[caption]{content}
+\subfigure[list entry][caption]{content}
 
 # Environments
 \begin{acknowledgements}

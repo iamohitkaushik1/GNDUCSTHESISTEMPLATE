@@ -104,6 +104,49 @@
 \captionsetup[table]{position=above, labelfont=bf, font=small, skip=6pt}
 \captionsetup[figure]{position=below, labelfont=bf, font=small, skip=6pt}
 
+% Support both \begin{subfigure}{width}...\end{subfigure} (subcaption)
+% and \subfigure[caption]{content} (legacy subfigure syntax, without tocloft/caption clashes)
+\let\@gndu@orig@subfigure\subfigure
+\def\@gndu@subfig@env{subfigure}
+\def\@gndu@subfig@pendinglabel{}
+\NewDocumentCommand{\@gndu@subfigure@cmd}{ o o m }{%
+    \begingroup
+        \gdef\@gndu@subfig@pendinglabel{}%
+        \let\@gndu@saved@label\label
+        \renewcommand{\label}[1]{\gdef\@gndu@subfig@pendinglabel{##1}}%
+        \sbox\@tempboxa{#3}%
+        \let\label\@gndu@saved@label
+        \IfNoValueTF{#1}{%
+            \ifdefempty{\@gndu@subfig@pendinglabel}{%
+                \subcaptionbox{}{\usebox\@tempboxa}%
+            }{%
+                \subcaptionbox{\label{\@gndu@subfig@pendinglabel}}{\usebox\@tempboxa}%
+            }%
+        }{%
+            \IfNoValueTF{#2}{%
+                \ifdefempty{\@gndu@subfig@pendinglabel}{%
+                    \subcaptionbox{#1}{\usebox\@tempboxa}%
+                }{%
+                    \subcaptionbox{#1\label{\@gndu@subfig@pendinglabel}}{\usebox\@tempboxa}%
+                }%
+            }{%
+                \ifdefempty{\@gndu@subfig@pendinglabel}{%
+                    \subcaptionbox[#1]{#2}{\usebox\@tempboxa}%
+                }{%
+                    \subcaptionbox[#1]{#2\label{\@gndu@subfig@pendinglabel}}{\usebox\@tempboxa}%
+                }%
+            }%
+        }%
+    \endgroup
+}
+\RenewDocumentCommand{\subfigure}{}{%
+    \ifx\@currenvir\@gndu@subfig@env
+        \expandafter\@gndu@orig@subfigure
+    \else
+        \expandafter\@gndu@subfigure@cmd
+    \fi
+}
+
 % ==============================================================================
 % CHAPTER & SECTION HEADINGS
 % ==============================================================================
