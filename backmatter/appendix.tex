@@ -21,3 +21,21 @@ Group C & 750   & 25.0\% \\
 \bottomrule
 \end{tabular}
 \end{table}
+\section{Supplementary Figures}
+\label{sec:app_figures}
+Figure~\ref{fig:app_subfigures} demonstrates side-by-side subfigures (Figure~\ref{fig:app_sub_a} and Figure~\ref{fig:app_sub_b}) using the \texttt{\textbackslash subfigure} command.
+
+\begin{figure}[htbp]
+\centering
+\subfigure[First Supplementary View]{
+    \includegraphics[width=0.45\linewidth]{figures/sample_figure.pdf}
+    \label{fig:app_sub_a}
+}
+\hfill
+\subfigure[Second Supplementary View]{
+    \includegraphics[width=0.45\linewidth]{figures/sample_figure.pdf}
+    \label{fig:app_sub_b}
+}
+\caption{Sample Supplementary Subfigures}
+\label{fig:app_subfigures}
+\end{figure}
