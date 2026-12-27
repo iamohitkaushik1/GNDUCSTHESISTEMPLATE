@@ -19,7 +19,8 @@
 #include:tabularx
 #include:multirow
 #include:longtable
-#include:algorithm2e
+#include:algorithm
+#include:algpseudocode
 #include:caption
 #include:subcaption
 #include:titlesec

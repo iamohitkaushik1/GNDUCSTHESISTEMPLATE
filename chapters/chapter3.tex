@@ -29,16 +29,18 @@ where $f(x_i; \theta)$ denotes the model prediction, $\mathcal{L}$ is the loss f
 Algorithm~\ref{alg:sample_algo} summarizes the iterative optimization steps used in the proposed approach.
 
 \begin{algorithm}[htbp]
-\KwIn{Dataset $D$, Maximum Iterations $T$, Learning Rate $\eta$}
-\KwOut{Optimized Parameters $\theta^*$}
-Initialize parameters $\theta^{(0)}$\;
-\For{$t = 1$ \KwTo $T$}{
-    Compute objective $J(\theta^{(t-1)})$ using Equation~\eqref{eq:objective}\;
-    Update parameters $\theta^{(t)} \leftarrow \theta^{(t-1)} - \eta \nabla_{\theta} J(\theta^{(t-1)})$\;
-}
-\Return{$\theta^* \leftarrow \theta^{(T)}$}\;
 \caption{Sample Iterative Optimization Procedure}
 \label{alg:sample_algo}
+\begin{algorithmic}[1]
+    \Require Dataset $D$, Maximum Iterations $T$, Learning Rate $\eta$
+    \Ensure Optimized Parameters $\theta^*$
+    \State Initialize parameters $\theta^{(0)}$
+    \For{$t \gets 1$ to $T$}
+        \State Compute objective $J(\theta^{(t-1)})$ using Equation~\eqref{eq:objective}
+        \State Update parameters $\theta^{(t)} \leftarrow \theta^{(t-1)} - \eta \nabla_{\theta} J(\theta^{(t-1)})$
+    \EndFor
+    \State \Return $\theta^* \leftarrow \theta^{(T)}$
+\end{algorithmic}
 \end{algorithm}
 
 \section{Experimental Setup}

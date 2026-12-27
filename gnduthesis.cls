@@ -95,7 +95,8 @@
 \RequirePackage{multirow}
 \RequirePackage{longtable}
 \RequirePackage{array}
-\RequirePackage[ruled,vlined]{algorithm2e}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
 
 % Captions: Table captions above, Figure captions below
 \RequirePackage{caption}
@@ -172,9 +173,9 @@
 \renewcommand{\cftloftitlefont}{\hfill\Large\bfseries}
 \renewcommand{\cftafterloftitle}{\hfill}
 
-% Center List of Algorithms title in algorithm2e
-\renewcommand{\listalgorithmcfname}{\hfill LIST OF ALGORITHMS \hfill}
-\renewcommand{\algorithmcfname}{Algorithm}
+% List of Algorithms title & float label
+\floatname{algorithm}{Algorithm}
+\renewcommand{\listalgorithmname}{\hfill LIST OF ALGORITHMS \hfill}
 
 % ==============================================================================
 % CITATIONS, ACRONYMS & HYPERLINKS
@@ -371,7 +372,7 @@
         \end{thesislistoffigures}%
     }%
     \renewcommand{\listofalgorithms}{%
-        \@gndu@buildrows{loa}{\algorithmcfname~}%
+        \@gndu@buildrows{loa}{Algorithm~}%
         \begin{thesislistofalgorithms}%
             \@gndu@body
         \end{thesislistofalgorithms}%
@@ -797,18 +798,18 @@
         \renewcommand{\thesection}{\thechapter.\arabic{section}}%
         \renewcommand{\thetable}{\thechapter.\arabic{table}}%
         \renewcommand{\thefigure}{\thechapter.\arabic{figure}}%
-        \renewcommand{\thealgocf}{\thechapter.\arabic{algocf}}%
+        \renewcommand{\thealgorithm}{\thechapter.\arabic{algorithm}}%
         \renewcommand{\theHchapter}{\Alph{chapter}}%
         \renewcommand{\theHsection}{\theHchapter.\arabic{section}}%
         \renewcommand{\theHtable}{\theHchapter.\arabic{table}}%
         \renewcommand{\theHfigure}{\theHchapter.\arabic{figure}}%
-        \renewcommand{\theHalgocf}{\theHchapter.\arabic{algocf}}%
+        \renewcommand{\theHalgorithm}{\theHchapter.\arabic{algorithm}}%
     \fi
     \setcounter{section}{0}%
     \setcounter{subsection}{0}%
     \setcounter{table}{0}%
     \setcounter{figure}{0}%
-    \setcounter{algocf}{0}%
+    \setcounter{algorithm}{0}%
     \setlength{\leftskip}{0pt}%
     \setlength{\rightskip}{0pt}%
     \setlength{\parfillskip}{0pt plus 1fil}%
