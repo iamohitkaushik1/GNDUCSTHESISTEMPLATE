@@ -97,6 +97,7 @@
 \RequirePackage{array}
 \RequirePackage{rotating}
 \RequirePackage{threeparttable}
+\RequirePackage{makecell}
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
 

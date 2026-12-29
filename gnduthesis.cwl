@@ -21,6 +21,7 @@
 #include:longtable
 #include:rotating
 #include:threeparttable
+#include:makecell
 #include:algorithm
 #include:algpseudocode
 #include:caption
