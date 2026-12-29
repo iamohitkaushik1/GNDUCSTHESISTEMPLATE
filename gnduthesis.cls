@@ -95,6 +95,8 @@
 \RequirePackage{multirow}
 \RequirePackage{longtable}
 \RequirePackage{array}
+\RequirePackage{rotating}
+\RequirePackage{threeparttable}
 \RequirePackage{algorithm}
 \RequirePackage{algpseudocode}
 

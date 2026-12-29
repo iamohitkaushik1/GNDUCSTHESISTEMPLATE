@@ -19,6 +19,8 @@
 #include:tabularx
 #include:multirow
 #include:longtable
+#include:rotating
+#include:threeparttable
 #include:algorithm
 #include:algpseudocode
 #include:caption

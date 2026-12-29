@@ -39,3 +39,29 @@ Figure~\ref{fig:app_subfigures} demonstrates side-by-side subfigures (Figure~\re
 \caption{Sample Supplementary Subfigures}
 \label{fig:app_subfigures}
 \end{figure}
+\section{Supplementary Landscape Table}
+\label{sec:app_sideways_table}
+Table~\ref{tab:app_sideways} illustrates a rotated landscape table built with \texttt{sidewaystable} and \texttt{threeparttable}.
+
+\begin{sidewaystable}
+\centering
+\begin{threeparttable}
+\caption{Sample Multi-Column Landscape Comparison Across Benchmark Suites}
+\label{tab:app_sideways}
+\small
+\begin{tabular}{l c c c c c c c}
+\toprule
+\textbf{Method} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{AUC-ROC} & \textbf{Latency (ms)} & \textbf{Memory (MB)} & \textbf{Stability\tnote{a}} \\
+\midrule
+Baseline Model A & 0.742 & 0.718 & 0.730 & 0.781 & 14.2 & 128 & Moderate \\
+Baseline Model B & 0.785 & 0.764 & 0.774 & 0.823 & 18.6 & 192 & High \\
+Proposed Model   & \textbf{0.864} & \textbf{0.851} & \textbf{0.857} & \textbf{0.912}\tnote{b} & \textbf{11.9} & \textbf{160} & \textbf{High} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item[a] Evaluated across 10 independent stratified cross-validation runs.
+\item[b] Statistically significant improvement over baselines ($p < 0.01$).
+\end{tablenotes}
+\end{threeparttable}
+\end{sidewaystable}
